@@ -1,0 +1,449 @@
+* { margin: 0; padding: 0; }
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    background: url('https://img.freepik.com/premium-photo/top-view-various-christmas-decorations_334341-50.jpg?w=2000');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+
+
+
+
+            /* ОБЪЕДИНЕНИЯ */
+
+header,
+main,
+footer {
+    margin: auto;
+    opacity: 0;
+    transform: translateX(-50px);
+    animation: anime 0.7s ease-out 0.1s forwards;
+}
+
+@keyframes anime {
+    0% {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+#btn-add,
+#block-sort,
+#book,
+#book-add,
+#block-quote,
+#add-form,
+#block-vacancy,
+#block-about { box-shadow: 0 0 5px rgb(0, 0, 0, 0.5); }
+
+.form input,
+.form textarea,
+.form select,
+#sort-genre,
+#sort-status,
+#sort-rating,
+#btn-add:hover { background: #dad4f6; }
+
+#add-form,
+#block-sort,
+#window,
+#block-vacancy,
+#block-about { background: #deeaf2; }
+
+
+
+
+
+
+            /* ОФОРМЛЕНИЕ HEADER */
+
+
+header {
+    margin: 10px auto 90px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    line-height: 50px;
+    position: relative;
+}
+
+.logo {
+    width: 300px;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+    justify-content: center;
+    font-size: 28px;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+.logo h2 { color: lightgoldenrodyellow; }
+
+.logo img {
+    width: 15%;
+    object-fit: contain;
+}
+
+.ice {
+    position: absolute;
+    width: 100%;
+    top: 40px;
+    left: 0;
+    right: 0;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+
+
+
+            /* ОФОРМЛЕНИЕ MAIN */
+
+
+main {
+    margin: 0 auto 50px;
+    width: 1000px;
+    flex-grow: 1; /* чтобы main занял все свободное пространство и footer соответсвенно был снизу */
+}
+
+/* ОФОРМЛЕНИЕ ЦИТАТ */
+#block-quote {
+    background-color: #d1e8f0;
+    padding: 40px 30px 15px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 30px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.quote { display: none; }
+
+.quote.active { display: block; }
+
+.quote p {
+    font-size: 18px;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.quote cite { font-weight: bold; }
+
+.quote-nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.nav {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: none;
+    background-color: #b3bbfc;
+    cursor: pointer;
+    opacity: 0.5;
+}
+
+.nav.active {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+.gr {
+    position: absolute;
+    width: 30%;
+    top: -4px;
+    left: 0;
+    right: 0;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ОФОРМЛЕНИЕ СОРТРОВКИ */
+#block-sort {
+    border-radius: 20px;
+    height: 30px;
+    line-height: 30px;
+    display: flex;
+    justify-content: space-evenly;
+    padding: 5px 0;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+#count-books { font-size: 18px; }
+
+#sort-genre,
+#sort-status,
+#sort-rating,
+#search {
+    border-radius: 8px;
+    outline: none;
+}
+
+#search {
+    width: 250px;
+    padding-left: 5px;
+    background: none;
+    border: 1px solid;
+}
+
+/* ОФОРМЛЕНИЕ БЛОКОВ С КНИГАМИ */
+#grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto;
+    gap: 30px;
+    place-items: center;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+#book,
+#book-add {
+    width: 250px;
+    height: 350px;
+    border-radius: 30px;
+}
+
+#book-add:hover,
+#book { background: linear-gradient(0deg, #deeaf2 0%, #80a3e5 100%); }
+
+a #book-add { font-size: 50px; }
+
+#book-add {
+    align-content: center;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+#book {
+    box-sizing: border-box;
+    padding: 15px 5px 0;
+    overflow: auto;
+    transition: all 0.3s ease;
+}
+
+#book:hover { transform: translateY(-10px); cursor: pointer; }
+
+#book img {
+    width: 200px;
+    height: 250px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+#book h3 {
+    margin-bottom: 5px;
+    font-size: 18px;
+}
+
+#book p { font-size: 16px; }
+
+/* УДАЛЕНИЕ КНИГИ (РЕАЛИЗОВАНО В JS) */
+.delete-btn { display: none; }
+
+#book:hover .delete-btn {
+    display: block;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background:red;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    width: 25px;
+    height: 25px;
+}
+
+/* ИНФОРМАЦИЯ О КНИГЕ (ВСПЛЫВАЮЩЕЕ ОКНО) */
+#window {
+    margin: auto;
+    border: none;
+    outline: none;
+    border-radius: 20px;
+    width: 1000px;
+    padding: 20px;
+}
+
+#window::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(2px);
+}
+
+#window-body {
+    display: flex;
+    gap: 20px;
+    font-size: 16px;
+}
+
+#window-body p {
+    margin-bottom: 7px;
+    text-align: justify;
+}
+
+.first { flex: 1; }
+
+.first img {
+    max-height: 300px;
+    width: 100%;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.second {
+    flex: 4;
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+
+
+            /* ОФОРМЛЕНИЕ ADD-BOOK */
+
+
+#add-form {
+    width: 50%;
+    text-align: center;
+    margin-inline: auto;
+    padding: 10px 0;
+    border-radius: 10px;
+    position: relative;
+}
+
+.form { margin-bottom: 15px; }
+
+.form label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 18px;
+}
+
+.form input,
+.form textarea,
+.form select {
+    width: 50%;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 8px;
+    outline: none;
+    border: 1px solid black;
+}
+
+.form textarea {
+    height: auto;
+    padding: 5px 10px;
+    width: 80%;
+}
+
+#btn-add {
+    width: 30%;
+    padding: 12px;
+    background: none;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 5px rgb(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    border: none;
+}
+
+#add-form img {
+    position: absolute;
+    top: -10px;
+    width: 20%;
+    left: -48px;
+}
+
+
+
+
+            /* ОФОРМЛЕНИЕ VACANCY И ABOUT_US*/
+
+
+#block-vacancy,
+#block-about {
+    padding: 15px 20px;
+    border-radius: 30px;
+    position: relative;
+}
+
+#block-vacancy p,
+#block-about p {
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+#block-about img,
+#block-vacancy img {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 200px;
+    width: 60%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+
+
+
+            /* ОФОРМЛЕНИЕ FOOTER*/
+
+
+footer {
+    padding-top: 5px;
+    border-top: 1px solid;
+    width: 850px;
+    height: 90px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+}
+
+footer .logo { font-size: 20px; }
+
+footer .logo img { width: 10%; }
+
+.social {
+    padding-top: 5px;
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+}
+
+.social img {
+    object-fit: contain;
+    width: 30px;
+    height: 30px;
+}
+
+.social img:hover { transform: scale(1.1); }
+
+.footer-nav { font-size: 16px; }
+
+.footer-nav.active { color: blue; }

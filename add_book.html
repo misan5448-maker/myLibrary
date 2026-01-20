@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style/style.css">
+    <title>Добавление книги</title>
+</head>
+<body>
+    
+    <header>
+        <a href="home.html">
+            <div class="logo">
+                <img src="image/gift.png" alt="logo">
+                <h2>My library</h2>
+            </div>
+        </a>
+        <img src="image/ice.png" alt="ice" class="ice">
+    </header>
+
+    <main>
+        <section id="add-form">
+            <div class="form">
+                <label for="title">Название*:</label>
+                <input type="text" id="title">
+            </div>
+
+            <div class="form">
+                <label for="author">Автор*:</label>
+                <input type="text" id="author">
+            </div>
+
+            <div class="form">
+                <label for="genre">Жанр:</label>
+                <select id="genre">
+                    <option>Не выбрано</option>
+                    <option value="Классика">Классика</option>
+                    <option value="Любовный роман">Любовный роман</option>
+                    <option value="Современная проза">Современная проза</option>
+                    <option value="Историческая проза">Историческая проза</option>
+                    <option value="Фантастика">Фантастика</option>
+                    <option value="Фэнтези">Фэнтези</option>
+                    <option value="Детектив">Детектив</option>
+                    <option value="Приключения">Приключения</option>
+                    <option value="Ужасы">Ужасы</option>
+                </select>
+            </div>
+
+            <div class="form">
+                <label for="cover">URL обложки*:</label>
+                <input type="url" id="cover" placeholder="Вставте ссылку на картинку">
+            </div>
+
+            <div class="form">
+                <label for="status">Статус чтения:</label>
+                <select id="status">
+                    <option>Не выбрано</option>
+                    <option>Буду читать</option>
+                    <option>Читаю</option>
+                    <option>Прочитано</option>
+                    <option>Отложено</option>
+                    <option>Брошено</option>
+                </select>
+            </div>
+
+            <div class="form">
+                <label>Оценка:</label>
+                <select id="rating">
+                    <option value="Без оценки">Без оценки</option>
+                    <option value="⭐">⭐</option>
+                    <option value="⭐⭐">⭐⭐</option>
+                    <option value="⭐⭐⭐">⭐⭐⭐</option>
+                    <option value="⭐⭐⭐⭐">⭐⭐⭐⭐</option>
+                    <option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐</option>
+                </select>
+            </div>
+
+            <div class="form">
+                <label for="description">Описание:</label>
+                <textarea id="description" rows="6"></textarea>
+            </div>
+
+            <button type="submit" id="btn-add">Добавить книгу</button>
+
+            <img src="image/santa.png" alt="santa">
+        </section>
+    </main>
+
+    <footer>
+        <div id="logo-social">
+            <div class="logo">
+                <img src="image/gift.png" alt="image">
+                <h2>My library</h2>
+            </div>
+            <div class="social">
+                <a href="#"><img src="image/vk.png" alt="image"></a>
+                <a href="#"><img src="image/dis.png" alt="image"></a>
+                <a href="#"><img src="image/tg.png" alt="image"></a>
+                <a href="#"><img src="image/tt.png" alt="image"></a>
+                <a href="#"><img src="image/you.png" alt="image"></a>
+            </div>
+        </div>
+        <div>
+            <h1>О нас</h1>
+            <a href="about_us.html" class="footer-nav">Кто мы?</a><br>
+            <a href="vacancy.html" class="footer-nav">Вакансии</a>
+        </div>
+    </footer>
+
+    <script src="script/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style/style.css">
+    <title>Моя домашняя библиотека</title>
+</head>
+<body>
+    
+    <header>
+        <a href="home.html">
+            <div class="logo">
+                <img src="image/gift.png" alt="logo">
+                <h2>My library</h2>
+            </div>
+        </a>
+        <img src="image/ice.png" alt="ice" class="ice">
+    </header>
+
+    <main>
+        <div id="block-quote">
+            <div class="quote active">
+                <p>"Книги — это корабли мысли, странствующие по волнам времени и бережно несущие свой драгоценный груз от поколения к поколению."</p>
+                <cite>— Фрэнсис Бэкон</cite>
+            </div>
+
+            <div class="quote">
+                <p>"Оставим мертвым хоронить мертвых, а пока жив, надо жить и быть счастливым."</p>
+                <cite>— Лев Толстой</cite>
+            </div>
+
+            <div class="quote">
+                <p>"Книга — это мечта, которую вы держите в руках."</p>
+                <cite>— Нил Гейман</cite>
+            </div>
+
+            <div class="quote">
+                <p>"Счастье можно найти даже в самые темные времена. Просто не забывайте зажечь свет."</p>
+                <cite>— Дж. К. Роулинг</cite>
+            </div>
+
+            <div class="quote">
+                <p>"В человеке я люблю свет. Толщина свечи меня не волнует. Пламя скажет мне, хороша ли свеча."</p>
+                <cite>— Антуан де Сент-Экзюпери</cite>
+            </div>
+
+            <div class="quote-nav">
+                <button class="nav active"></button>
+                <button class="nav"></button>
+                <button class="nav"></button>
+                <button class="nav"></button>
+                <button class="nav"></button>
+            </div>
+            
+            <img src="image/gr.png" alt="" class="gr">
+        </div>
+
+        <div id="block-sort">
+            <p id="count-books">Книг в библиотеке: <span id="number">0</span></p>
+
+            <select id="sort-genre">
+                <option>По жанру</option>
+                <option value="Не выбрано">Не выбрано</option>
+                <option value="Классика">Классика</option>
+                <option value="Любовный роман">Любовный роман</option>
+                <option value="Современная проза">Современная проза</option>
+                <option value="Историческая проза">Историческая проза</option>
+                <option value="Фантастика">Фантастика</option>
+                <option value="Фэнтези">Фэнтези</option>
+                <option value="Детектив">Детектив</option>
+                <option value="Приключения">Приключения</option>
+                <option value="Ужасы">Ужасы</option>
+            </select>
+
+            <select id="sort-status">
+                <option>По статусу</option>
+                <option>Не выбрано</option>
+                <option value="Буду читать">Буду читать</option>
+                <option value="Читаю">Читаю</option>
+                <option value="Прочитано">Прочитано</option>
+                <option value="Отложено">Отложено</option>
+                <option value="Брошено">Брошено</option>
+            </select>
+
+            <select id="sort-rating">
+                <option>По оценке</option>
+                <option value="Без оценки">Без оценки</option>
+                <option value="⭐">⭐</option>
+                <option value="⭐⭐">⭐⭐</option>
+                <option value="⭐⭐⭐">⭐⭐⭐</option>
+                <option value="⭐⭐⭐⭐">⭐⭐⭐⭐</option>
+                <option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐</option>
+            </select>
+            
+            <input type="search" id="search" placeholder="Введите название книги">
+        </div>
+
+        <div id="grid">
+            <a href="add_book.html"><button id="book-add">+</button></a>
+            <!-- тут будут книги -->
+        </div>
+    </main>
+
+    <footer>
+        <div id="logo-social">
+            <div class="logo">
+                <img src="image/gift.png" alt="image">
+                <h2>My library</h2>
+            </div>
+            <div class="social">
+                <a href="#"><img src="image/vk.png" alt="image"></a>
+                <a href="#"><img src="image/dis.png" alt="image"></a>
+                <a href="#"><img src="image/tg.png" alt="image"></a>
+                <a href="#"><img src="image/tt.png" alt="image"></a>
+                <a href="#"><img src="image/you.png" alt="image"></a>
+            </div>
+        </div>
+
+        <div>
+            <h1>О нас</h1>
+            <a href="about_us.html" class="footer-nav">Кто мы?</a><br>
+            <a href="vacancy.html" class="footer-nav">Вакансии</a>
+        </div>
+    </footer>
+
+    <dialog id="window">
+        <div id="window-body">
+            <!-- тут будет инфа о книге -->
+        </div>
+    </dialog>
+
+    <script src="script/script.js"></script>
+</body>
+</html>
